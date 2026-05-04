@@ -1,0 +1,12 @@
+[
+  {"tool": "Bash", "pattern": "^git\\s+(status|log|diff|show)\\b"},
+  {"tool": "Bash", "pattern": "^(pip|gh|pio|platformio|conda)\\s+--version\\b"},
+  {"tool": "Bash", "pattern": "^where\\s+(python|pip|git|pio|powershell|cmd|python3)\\b"},
+  {"tool": "Bash", "pattern": "^pip\\s+show\\b"},
+  {"tool": "Bash", "pattern": "^(cmd|powershell\\.exe|winpty)\\b"},
+  {"tool": "Bash", "pattern": "^conda\\s+info\\b"},
+  {"tool": "Bash", "pattern": "^bash\\b"},
+  {"tool": "Bash", "pattern": "^dir\\s"},
+  {"tool": "Bash", "pattern": "^pio\\s+(run|upload|erase)\\b"},
+  {"tool": "WebFetch", "pattern": "github\\.com"}
+]
