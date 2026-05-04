@@ -39,6 +39,12 @@ pip install -r tools\cli_bridge\requirements.txt
 
 ```json
 {
+  "permissions": {
+    "allow": [
+      "Bash(git status *)",
+      "WebFetch(domain:github.com)"
+    ]
+  },
   "hooks": {
     "PreToolUse": [{
       "matcher": "Bash|Write|Edit|MultiEdit|WebFetch|NotebookEdit",
@@ -51,6 +57,10 @@ pip install -r tools\cli_bridge\requirements.txt
   }
 }
 ```
+
+> `permissions.allow` 里的条目按你实际工作流调整，不要照抄。`hooks` 段才是桥接生效所必须的。
+
+**BLE 配对（只做一次）**：固件强制 LE Secure Connections，Windows 必须先配对才能订阅 BLE 通知。去 Windows 设置 → 蓝牙 → 添加设备 → 选 `Claude-XXXX` → 输入设备屏幕显示的 6 位 PIN。如果之前点过 Forget，需要重新配对。
 
 ## 日常使用
 
@@ -123,6 +133,22 @@ buddy（由 CLI 权限系统接管）。格式：
 
 `pattern` 是 Python `re.search` 正则，匹配对应工具的输入字段（Bash→command、
 Write→file_path、WebFetch→url）。修改后即时生效，无需重启 daemon。
+
+## 环境变量
+
+hook 和 daemon 的默认值可通过环境变量覆盖（在启动 CLI 或 daemon 前设置）：
+
+| 变量 | 默认值 | 作用 |
+|------|--------|------|
+| `BUDDY_DAEMON_TIMEOUT` | `30` | hook 连 daemon HTTP 的超时（秒） |
+| `BUDDY_APPROVE_TIMEOUT` | `25` | 设备等待按键的超时（秒） |
+
+示例（PowerShell）：
+
+```powershell
+$env:BUDDY_APPROVE_TIMEOUT = 15
+claude
+```
 
 ## 限制 / 已知问题
 
